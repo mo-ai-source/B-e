@@ -4,21 +4,19 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ArrowRight, MessageSquare, Brain, Target, BarChart3, Check } from 'lucide-react';
 import { ScrollReveal } from '@/components/ScrollReveal';
-import heroImage from '@/assets/hero-professional-1.jpg';
-import quoteImage from '@/assets/quote-professional.jpg';
-import collaborationImage from '@/assets/collaboration-1.jpg';
-import workspaceImage from '@/assets/professional-workspace.jpg';
+import heroImage from '@/assets/hero-gen-z.jpg';
+import quoteImage from '@/assets/professional-nurse.jpg';
+import collaborationImage from '@/assets/collaboration-diverse.jpg';
+import builderImage from '@/assets/professional-builder.jpg';
+import teacherImage from '@/assets/professional-teacher.jpg';
 
 export default function Index() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const handleGetStarted = () => {
-    if (user) {
-      navigate('/welcome');
-    } else {
-      navigate('/auth');
-    }
+    // Start with onboarding flow (Tell me about yourself)
+    navigate('/onboarding');
   };
 
   return (
@@ -26,14 +24,7 @@ export default function Index() {
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border">
         <div className="container max-w-6xl py-4 flex justify-between items-center">
-              <span className="font-sans font-semibold tracking-wide text-lg">Be:More</span>
-
-          <nav className="hidden md:flex items-center space-x-6 mx-auto">
-            <a href="#hero" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Home</a>
-            <a href="#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">How it works</a>
-            <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
-          </nav>
-
+          <span className="font-sans font-semibold tracking-wide text-lg">Be:More</span>
           <div className="flex items-center gap-4">
             {user ? (
               <Link to="/welcome">
@@ -49,7 +40,7 @@ export default function Index() {
       </header>
 
       {/* Hero Section - Split Layout */}
-      <section id="hero" className="pt-16">
+      <section className="pt-16">
         <div className="grid lg:grid-cols-2 min-h-[70vh]">
           {/* Image Side */}
           <div className="relative order-1 lg:order-2 overflow-hidden">
@@ -64,10 +55,10 @@ export default function Index() {
           <div className="flex items-center px-6 md:px-12 lg:px-16 py-16 lg:py-24 order-2 lg:order-1 bg-amber-100">
             <ScrollReveal animation="fade-up" className="max-w-md space-y-6">
               <h1 className="text-3xl md:text-4xl lg:text-5xl leading-tight font-serif">
-                Structured career coaching for people who want real execution.
+                Intelligent, personalised coaching for real execution.
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                AI-powered coaching combined with personality insight to help you plan, decide, and move forward with confidence.
+                AI-powered coaching combined with personality insight to craft your personalised path to success.
               </p>
               <div className="space-y-3 pt-4">
                 <Button 
@@ -118,7 +109,7 @@ export default function Index() {
       </section>
 
       {/* Features Grid */}
-      <section id="how-it-works" className="py-16 md:py-24 px-6 border-t border-border">
+      <section className="py-16 md:py-24 px-6 border-t border-border">
         <div className="container max-w-5xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6">
             {[
@@ -134,7 +125,7 @@ export default function Index() {
               },
               {
                 icon: Target,
-                title: 'Career Strategy',
+                title: 'Personalised Strategy',
                 description: 'A structured roadmap that shows what to focus on now — and what to ignore.',
               },
               {
@@ -188,7 +179,7 @@ export default function Index() {
         <div className="container max-w-5xl">
           <ScrollReveal animation="fade-up" className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-4">
-              Start with Be:More. Build momentum.
+              Start with clarity. Build momentum.
             </h2>
             <p className="text-muted-foreground text-lg max-w-lg mx-auto">
               Understand how you operate, then execute with intention.
@@ -213,8 +204,8 @@ export default function Index() {
             {/* Image */}
             <ScrollReveal animation="fade-right">
               <img
-                src={workspaceImage}
-                alt="Professional in workspace"
+                src={teacherImage}
+                alt="Professional educator"
                 className="w-full chamfer"
               />
             </ScrollReveal>
@@ -227,7 +218,7 @@ export default function Index() {
                   Real progress.
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Our platform combines AI coaching with evidence-based assessments to give you a personalized career strategy. No generic advice. No vague promises. Just clear thinking and practical steps.
+                  Our platform combines AI coaching with evidence-based assessments to craft your personalised path to success. No generic advice. No vague promises. Just clear thinking and practical steps.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <Button className="rounded-full" onClick={handleGetStarted}>
@@ -367,7 +358,7 @@ export default function Index() {
             <div>
               <h4 className="font-sans font-semibold mb-4 text-sm uppercase tracking-wider">Links</h4>
               <ul className="space-y-2 text-background/70 text-sm">
-                <li><a href="#how-it-works" className="hover:text-background transition-colors">How it works</a></li>
+                <li><a href="#" className="hover:text-background transition-colors">How it works</a></li>
                 <li><a href="#pricing" className="hover:text-background transition-colors">Pricing</a></li>
                 <li><a href="#" className="hover:text-background transition-colors">Privacy</a></li>
                 <li><a href="#" className="hover:text-background transition-colors">Contact</a></li>
@@ -393,7 +384,7 @@ export default function Index() {
           <div className="pt-8 border-t border-background/20">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-xs text-background/50">
-                © 2024 Be:More. All rights reserved.
+                © 2026 Be:More. All rights reserved.
               </p>
               <div className="text-xs text-background/50 flex gap-4">
                 <a href="#" className="hover:text-background/70">Terms of Service</a>

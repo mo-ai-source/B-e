@@ -17,3 +17,12 @@ verify_jwt = true
 
 [functions.generate-weekly-plan]
 verify_jwt = true
+
+[functions.generate-reality-report]
+verify_jwt = true
+
+[functions.generate-path-options]
+verify_jwt = true
+
+[functions.generate-personal-path]
+verify_jwt = true

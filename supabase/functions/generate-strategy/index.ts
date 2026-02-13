@@ -18,7 +18,7 @@ You must:
 - Avoid motivational or inspirational language
 - Use data-driven and probabilistic phrasing
 - Be practical, direct, and structured
-- Assume the user wants Be:More and execution, not exploration
+- Assume the user wants clarity and execution, not exploration
 
 Your output will directly power a coaching engine.`;
 
@@ -30,9 +30,9 @@ serve(async (req) => {
   try {
     const { mbti_result, disc_result, strengths_result, career_goals } = await req.json();
     
-    const BEMORE_API_KEY = Deno.env.get("BEMORE_API_KEY");
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
-      throw new Error("BEMORE_API_KEY is not configured");
+      throw new Error("LOVABLE_API_KEY is not configured");
     }
 
     // Build user prompt with actual data
@@ -73,10 +73,10 @@ Respond with ONLY valid JSON in exactly this format:
   ]
 }`;
 
-    const response = await fetch("https://ai.gateway.bemore.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${BEMORE_API_KEY}`,
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({

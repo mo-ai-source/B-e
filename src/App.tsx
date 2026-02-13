@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { RequireStep } from "@/components/RequireStep";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Welcome from "./pages/Welcome";
@@ -30,6 +31,20 @@ import Results from "./pages/Results";
 import Account from "./pages/Account";
 import HumanCoaching from "./pages/HumanCoaching";
 import SuccessGrowth from "./pages/SuccessGrowth";
+import InitialAssessment from "./pages/InitialAssessment";
+import InitialResults from "./pages/InitialResults";
+import GoalsReality from "./pages/GoalsReality";
+import Onboarding from "./pages/Onboarding";
+import AssessmentRecommendations from "./pages/AssessmentRecommendations";
+import WheelOfLifeAssessment from "./pages/WheelOfLifeAssessment";
+import WheelOfLifeResults from "./pages/WheelOfLifeResults";
+import BlobTreeAssessment from "./pages/BlobTreeAssessment";
+import BlobTreeResults from "./pages/BlobTreeResults";
+import ValueMapAssessment from "./pages/ValueMapAssessment";
+import ValueMapResults from "./pages/ValueMapResults";
+import RealityReport from "./pages/RealityReport";
+import PathOptions from "./pages/PathOptions";
+import CommitmentPage from "./pages/CommitmentPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,7 +59,27 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
-            <Route path="/welcome" element={<Welcome />} />
+            <Route path="/onboarding" element={<Onboarding />} />
+            {/* Be:More Flow — gated routes in sequence */}
+            <Route path="/initial-assessment" element={<RequireStep requireAuth={false}><InitialAssessment /></RequireStep>} />
+            <Route path="/initial-results" element={<RequireStep requireAuth={false}><InitialResults /></RequireStep>} />
+            <Route path="/goals-reality" element={<RequireStep requireAuth={false}><GoalsReality /></RequireStep>} />
+            <Route path="/assessment/wheel-of-life" element={<RequireStep><WheelOfLifeAssessment /></RequireStep>} />
+            <Route path="/assessment/wheel-of-life/results" element={<RequireStep><WheelOfLifeResults /></RequireStep>} />
+            <Route path="/assessment/blob-tree" element={<RequireStep requireAuth={false}><BlobTreeAssessment /></RequireStep>} />
+            <Route path="/assessment/blob-tree/results" element={<RequireStep requireAuth={false}><BlobTreeResults /></RequireStep>} />
+            <Route path="/assessment/value-map" element={<RequireStep requireAuth={false}><ValueMapAssessment /></RequireStep>} />
+            <Route path="/assessment/value-map/results" element={<RequireStep requireAuth={false}><ValueMapResults /></RequireStep>} />
+            <Route path="/reality" element={<RequireStep><RealityReport /></RequireStep>} />
+            <Route path="/path-options" element={<RequireStep><PathOptions /></RequireStep>} />
+            <Route path="/commit" element={<RequireStep><CommitmentPage /></RequireStep>} />
+            {/* Auth required from dashboard onward */}
+            <Route path="/welcome" element={<RequireStep><Welcome /></RequireStep>} />
+            <Route path="/path" element={<RequireStep><SkillPath /></RequireStep>} />
+            <Route path="/path/phase/:id" element={<RequireStep><PhasePage /></RequireStep>} />
+            <Route path="/path/task/:id" element={<RequireStep><TaskPage /></RequireStep>} />
+            {/* Legacy routes kept for backward compat */}
+            <Route path="/assessment-recommendations" element={<AssessmentRecommendations />} />
             <Route path="/assessment/step1" element={<Step1Assessment />} />
             <Route path="/assessment/step1/results" element={<Step1Results />} />
             <Route path="/assessment/mbti" element={<MBTIAssessment />} />
@@ -53,9 +88,6 @@ const App = () => (
             <Route path="/assessment/disc/results" element={<DISCResults />} />
             <Route path="/assessment/strengths" element={<StrengthsAssessment />} />
             <Route path="/assessment/strengths/results" element={<StrengthsResults />} />
-            <Route path="/path" element={<SkillPath />} />
-            <Route path="/path/phase/:id" element={<PhasePage />} />
-            <Route path="/path/task/:id" element={<TaskPage />} />
             {/* Redirects for deprecated routes */}
             <Route path="/strategy" element={<Navigate to="/path" replace />} />
             <Route path="/skill-plan" element={<Navigate to="/path" replace />} />

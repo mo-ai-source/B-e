@@ -21,16 +21,16 @@ import {
 
 // Coach profile data
 const COACH_PROFILE = {
-  name: "Brian Morris",
-  title: "Senior Career Coach",
-  specialties: ["Career Transitions", "Leadership Development", "Financial Services"],
+  name: "Sarah Mitchell",
+  title: "Executive Career Coach",
+  specialties: ["Career Transitions", "Leadership Development", "Personal Branding"],
   experience: "15+ years",
-  matchScore: 92, // Adjusted match score slightly
-  bio: "I guide ambitious professionals through strategic career advancements, leveraging my extensive background in finance. With 15+ years of experience across JP Morgan, Deutsche Bank, and Deloitte, I help clients build impactful careers and achieve their leadership aspirations.",
-  credentials: ["ICF Certified Coach (PCC)", "Former Executive at JP Morgan", "Deutsche Bank Alumnus", "Deloitte Consultant"],
-  linkedinUrl: "https://www.linkedin.com/in/brian-morris-coach", // Placeholder
+  matchScore: 94,
+  bio: "I help ambitious professionals unlock their full potential and navigate complex career transitions. With 15+ years of experience coaching executives at Fortune 500 companies, I specialize in helping people like you turn their unique strengths into career success.",
+  credentials: ["ICF Certified Coach (PCC)", "Former VP at McKinsey", "MBA, Harvard Business School"],
+  linkedinUrl: "https://www.linkedin.com/in/sarah-mitchell-coach",
   availability: "Next available: Tomorrow at 2pm",
-  imageUrl: "https://images.unsplash.com/photo-1600486214800-ec56df825b44?w=400&h=400&fit=crop&crop=face" // Placeholder image for a male coach
+  imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face"
 };
 
 const LOADING_MESSAGES = [
@@ -99,7 +99,7 @@ export default function HumanCoaching() {
     
     // In a real app, this would send to the coach
     setMessageSent(true);
-    toast.success('Message sent! Brian will respond within 24 hours.');
+    toast.success('Message sent! Sarah will respond within 24 hours.');
   };
 
   if (loading) {

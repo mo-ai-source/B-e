@@ -33,9 +33,9 @@ serve(async (req) => {
     const body: RequestBody = await req.json();
     console.log("Received request:", JSON.stringify(body));
 
-    const BEMORE_API_KEY = Deno.env.get("BEMORE_API_KEY");
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
-      throw new Error("BEMORE_API_KEY is not configured");
+      throw new Error("LOVABLE_API_KEY is not configured");
     }
 
     const systemPrompt = `You are an expert personality analyst and career assessment AI.
@@ -91,10 +91,10 @@ Return ONLY valid JSON with this structure:
 
     console.log("Calling Be:More AI...");
 
-    const response = await fetch("https://ai.gateway.bemore.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${BEMORE_API_KEY}`,
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
